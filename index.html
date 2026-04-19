@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Intelligence Hub — Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --t1:#062a2e;
+  --t2:#0a3d42;
+  --t3:#0e5058;
+  --t4:#136570;
+  --t5:#1a8090;
+  --t6:#22a0b4;
+  --t7:#4dbecf;
+  --t8:#8ddae6;
+  --t9:#c2eef4;
+  --t10:#e8f9fb;
+  --slate1:#1c2b30;
+  --slate2:#263a40;
+  --slate3:#344d54;
+  --surface:#f2f8f9;
+  --border:rgba(26,128,144,0.14);
+  --border-strong:rgba(26,128,144,0.28);
+  --text-primary:#0c1e22;
+  --text-secondary:#2e4a52;
+  --text-muted:#5a7e88;
+  --green-bg:#e8f5ee;
+  --green-text:#1a6b3a;
+  --green-border:#a8dbbe;
+  --amber-bg:#fdf4e3;
+  --amber-text:#7a4f0d;
+  --amber-border:#f0c870;
+  --info-bg:#e8f9fb;
+  --info-text:#0a3d42;
+  --info-border:#7dd4de;
+  --accent:#e6bc4a;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'Libre Franklin',system-ui,sans-serif;background:var(--surface);color:var(--text-primary);min-height:100vh;font-size:14px;line-height:1.5}
+
+/* TOPBAR */
+.topbar{background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 55%,var(--t3) 100%);padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,0.06)}
+.topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--t6),transparent)}
+.tb-left{display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:7px}
+.logo-mark{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,var(--t5),var(--t7));display:flex;align-items:center;justify-content:center}
+.logo-icon{width:14px;height:14px;border:2.5px solid #fff;border-radius:50%;position:relative}
+.logo-icon::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:4px;height:4px;background:#fff;border-radius:50%}
+.logo-name{color:#fff;font-size:14px;font-weight:800;letter-spacing:0.5px}
+.logo-sub{color:var(--t9);font-size:10px;font-weight:400}
+.tb-sep{width:1px;height:18px;background:rgba(255,255,255,0.12)}
+.tb-product{color:var(--t9);font-size:11px;font-weight:500}
+.tb-right{display:flex;align-items:center;gap:10px}
+.ai-pill{background:rgba(34,160,180,0.18);border:1px solid rgba(77,190,207,0.4);color:var(--t8);font-size:9px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.8px;animation:pb 3s ease infinite}
+@keyframes pb{0%,100%{border-color:rgba(77,190,207,0.4)}50%{border-color:rgba(77,190,207,0.75)}}
+.avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--t4),var(--t6));color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,0.2)}
+
+/* PROGRESS */
+.progress{background:var(--t1);display:flex;padding:0 24px;border-bottom:1px solid rgba(255,255,255,0.04);overflow-x:auto;scrollbar-width:none}
+.progress::-webkit-scrollbar{display:none}
+.ps{flex:1;min-width:68px;padding:8px 3px;text-align:center;font-size:8px;font-weight:700;color:rgba(141,218,230,0.4);text-transform:uppercase;letter-spacing:0.4px;border-bottom:2px solid transparent;cursor:pointer;transition:all 0.2s;white-space:nowrap;user-select:none}
+.ps:hover{color:var(--t8)}
+.ps.active{color:#fff;border-bottom-color:var(--t6)}
+.ps.done{color:var(--t8);border-bottom-color:rgba(34,160,180,0.45)}
+.ps-dot{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.07);font-size:7.5px;font-weight:800;margin-right:4px}
+.ps.active .ps-dot{background:var(--t5);color:#fff}
+.ps.done .ps-dot{background:rgba(34,160,180,0.5);color:#fff}
+
+/* MAIN */
+.main{max-width:840px;margin:0 auto;padding:26px 18px 70px}
+.step{display:none;animation:rise 0.28s ease}
+.step.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* HEADERS */
+.ph{margin-bottom:20px}
+.ph-eye{font-size:9px;font-weight:700;color:var(--t5);text-transform:uppercase;letter-spacing:0.9px;margin-bottom:5px}
+.ph-title{font-size:22px;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-0.3px}
+.ph-sub{font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.5}
+
+/* CARDS */
+.card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:18px 20px;margin-bottom:12px;transition:box-shadow 0.2s}
+.card:hover{box-shadow:0 2px 16px rgba(10,61,66,0.08)}
+.ct{font-size:9.5px;font-weight:800;color:var(--t5);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.ct::after{content:'';flex:1;height:0.5px;background:var(--border)}
+
+.card-accent{background:#fff;border-radius:12px;border:1px solid rgba(26,128,144,0.25);padding:18px 20px;margin-bottom:12px;transition:box-shadow 0.2s}
+.card-accent:hover{box-shadow:0 2px 16px rgba(10,61,66,0.1)}
+.ct-accent{font-size:9.5px;font-weight:800;color:var(--t6);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.ct-accent::after{content:'';flex:1;height:0.5px;background:rgba(26,128,144,0.15)}
+
+/* FORMS */
+.fg{display:grid;gap:9px;margin-bottom:9px}
+.fg.two{grid-template-columns:1fr 1fr}
+.fg.three{grid-template-columns:1fr 1fr 1fr}
+.fg.one{grid-template-columns:1fr}
+.fl label{display:block;font-size:9.5px;font-weight:700;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px}
+.fl input,.fl textarea,.fl select{width:100%;border:1px solid #ccd8db;border-radius:7px;padding:8px 10px;font-size:12.5px;font-family:'Libre Franklin',system-ui,sans-serif;color:var(--text-primary);background:#fff;resize:vertical;transition:border-color 0.15s,box-shadow 0.15s;-webkit-appearance:none;appearance:none}
+.fl input:focus,.fl textarea:focus{outline:none;border-color:var(--t5);box-shadow:0 0 0 3px rgba(26,128,144,0.1)}
+.fl textarea{min-height:62px}
+.pre{background:var(--info-bg)!important;border-color:var(--info-border)!important;color:var(--t2)!important}
+
+/* CHANNELS */
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.chip{border:1px solid #ccd8db;border-radius:8px;padding:10px 5px 8px;text-align:center;font-size:10.5px;font-weight:600;color:#7a9ea8;cursor:pointer;transition:all 0.15s;background:#fff;user-select:none}
+.chip:hover{border-color:var(--t5);color:var(--t2)}
+.chip.on{background:linear-gradient(135deg,var(--info-bg),#c8eef5);border-color:var(--t5);color:var(--t2);font-weight:700}
+.ci{font-size:15px;display:block;margin-bottom:4px}
+
+/* PILLS */
+.pill{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:600;margin:2px 3px 2px 0}
+.pb{background:var(--info-bg);color:var(--info-text)}
+.pn{background:var(--t10);color:var(--t3)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;border:none;font-family:'Libre Franklin',system-ui,sans-serif;transition:all 0.15s;letter-spacing:0.1px}
+.btn:active{transform:scale(0.98)}
+.btn-ghost{background:transparent;color:var(--t4);border:1px solid var(--border-strong)}
+.btn-ghost:hover{background:var(--info-bg)}
+.btn-submit{background:linear-gradient(135deg,var(--t3),var(--t5));color:#fff;box-shadow:0 2px 12px rgba(14,80,88,0.3)}
+.btn-submit:hover{background:linear-gradient(135deg,var(--t2),var(--t4));box-shadow:0 4px 20px rgba(14,80,88,0.4)}
+.btn-approve{background:linear-gradient(135deg,#1a6b3a,#2a8f52);color:#fff}
+.btn-approve:hover{background:linear-gradient(135deg,#145430,#208040)}
+.actions{display:flex;gap:9px;justify-content:flex-end;margin-top:6px;padding-top:4px}
+
+/* AI BLOCKS */
+.ai-block{background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 60%,#0e6070 100%);border-radius:12px;padding:28px 20px;text-align:center;margin-bottom:12px;position:relative;overflow:hidden;border:1px solid rgba(34,160,180,0.2)}
+.ai-block::before{content:'';position:absolute;top:-40%;left:-20%;width:60%;height:200%;background:radial-gradient(ellipse,rgba(34,160,180,0.14) 0%,transparent 70%);animation:sweep 4s ease-in-out infinite}
+@keyframes sweep{0%,100%{transform:translateX(0) rotate(0deg)}50%{transform:translateX(130%) rotate(5deg)}}
+.spinner{width:32px;height:32px;border:2.5px solid rgba(34,160,180,0.2);border-top-color:var(--t6);border-right-color:var(--t7);border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-eye{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--t7);margin-bottom:5px}
+.ai-msg{font-size:12.5px;color:var(--t9)}
+
+.ai-block-2{background:linear-gradient(135deg,var(--slate1) 0%,var(--slate2) 60%,var(--slate3) 100%);border-radius:12px;padding:28px 20px;text-align:center;margin-bottom:12px;position:relative;overflow:hidden;border:1px solid rgba(77,190,207,0.2)}
+.ai-block-2::before{content:'';position:absolute;top:-40%;left:-20%;width:60%;height:200%;background:radial-gradient(ellipse,rgba(77,190,207,0.1) 0%,transparent 70%);animation:sweep 4s ease-in-out infinite}
+.spinner-2{width:32px;height:32px;border:2.5px solid rgba(77,190,207,0.2);border-top-color:var(--t7);border-right-color:var(--t8);border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 12px}
+.ai-eye-2{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--t8);margin-bottom:5px}
+.ai-msg-2{font-size:12.5px;color:var(--t9)}
+
+/* SCORE BARS */
+.score-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.score-lbl{font-size:11px;font-weight:600;color:var(--text-secondary);width:140px;flex-shrink:0}
+.score-track{flex:1;height:6px;background:var(--t10);border-radius:4px;overflow:hidden}
+.score-fill{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1);background:linear-gradient(90deg,var(--t3),var(--t5),var(--t7))}
+.score-pct{font-size:12px;font-weight:700;color:var(--t2);width:32px;text-align:right}
+
+/* FLAGS */
+.flag{border-radius:8px;padding:11px 13px;font-size:12px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.fg-green{background:var(--green-bg);color:var(--green-text);border:1px solid var(--green-border)}
+.fg-amber{background:var(--amber-bg);color:var(--amber-text);border:1px solid var(--amber-border)}
+.fg-info{background:var(--info-bg);color:var(--info-text);border:1px solid var(--info-border)}
+.fi{font-size:14px;flex-shrink:0;margin-top:1px}
+
+/* VERDICT */
+.verdict{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,var(--t1),var(--t2));border-radius:10px;padding:16px 18px;border:1px solid rgba(34,160,180,0.2)}
+.verdict-score{width:56px;height:56px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,var(--t3),var(--t5));display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(26,128,144,0.4);border:2px solid rgba(77,190,207,0.3)}
+.verdict-num{color:#fff;font-size:18px;font-weight:800}
+.verdict-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px}
+.verdict-sub{font-size:11.5px;color:var(--t9);line-height:1.5}
+
+/* ROUTING */
+.route-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.rc{border-radius:10px;border:1px solid var(--border);padding:16px 12px;background:#fff;text-align:center;transition:all 0.2s}
+.rc.active{border-color:var(--t5);background:linear-gradient(160deg,var(--info-bg),#c8eef5);box-shadow:0 2px 12px rgba(26,128,144,0.12)}
+.rc.active-2{border-color:var(--t6);background:linear-gradient(160deg,#e0f7fa,#c8eef5);box-shadow:0 2px 12px rgba(34,160,180,0.1)}
+.rc-icon{font-size:22px;margin-bottom:7px}
+.rc-title{font-size:12px;font-weight:700;color:var(--t2);margin-bottom:3px}
+.rc-sub{font-size:10.5px;color:var(--text-muted);line-height:1.4}
+.badge{display:inline-block;margin-top:8px;font-size:8.5px;font-weight:700;padding:3px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:0.5px}
+.badge-go{background:var(--green-bg);color:var(--green-text)}
+.badge-wf{background:var(--amber-bg);color:var(--amber-text)}
+.badge-repo{background:var(--info-bg);color:var(--info-text)}
+
+/* COPY */
+.copy-lbl{font-size:9.5px;font-weight:700;color:var(--t5);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:5px}
+.copy-block{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:12px;line-height:1.75;color:var(--text-primary);margin-bottom:10px}
+
+/* ASSET CARDS */
+.asset-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.asset-card{border-radius:12px;border:1px solid var(--border);background:#fff;overflow:hidden;transition:all 0.2s}
+.asset-card:hover{box-shadow:0 4px 20px rgba(10,61,66,0.1);transform:translateY(-2px)}
+.asset-preview{height:148px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ap-1{background:linear-gradient(135deg,var(--t2) 0%,var(--t4) 50%,var(--t6) 100%)}
+.ap-2{background:linear-gradient(135deg,var(--slate1) 0%,var(--slate2) 60%,var(--t3) 100%)}
+.asset-preview::before{content:'';position:absolute;top:-10px;right:-10px;width:70px;height:70px;border:14px solid rgba(255,255,255,0.06);border-radius:50%}
+.asset-preview::after{content:'';position:absolute;bottom:-15px;left:-15px;width:90px;height:90px;border:18px solid rgba(255,255,255,0.04);border-radius:50%}
+.api{text-align:center;position:relative;z-index:1}
+.a-icon{font-size:38px;display:block;margin-bottom:7px}
+.a-title{color:rgba(255,255,255,0.92);font-size:12px;font-weight:700;line-height:1.3}
+.a-sub{color:rgba(255,255,255,0.55);font-size:10px;margin-top:3px}
+.asset-body{padding:14px 16px}
+.asset-name{font-size:12.5px;font-weight:700;color:var(--text-primary);margin-bottom:3px}
+.asset-meta{font-size:11px;color:var(--text-muted);margin-bottom:10px;line-height:1.5}
+.asset-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.at{font-size:9px;font-weight:700;padding:2px 7px;border-radius:8px;text-transform:uppercase;letter-spacing:0.4px}
+.at-repo{background:var(--green-bg);color:var(--green-text)}
+.at-ai{background:var(--info-bg);color:var(--info-text);border:1px solid var(--info-border)}
+.at-brand{background:var(--t10);color:var(--t3)}
+.asset-actions{display:flex;gap:6px}
+.btn-asset{background:transparent;color:var(--t5);border:1px solid rgba(26,128,144,0.3);font-size:11px;padding:6px 12px;flex:1}
+.btn-asset:hover{background:var(--info-bg)}
+.btn-asset-fill{background:linear-gradient(135deg,var(--t3),var(--t5));color:#fff;font-size:11px;padding:6px 12px;flex:1;box-shadow:0 2px 8px rgba(14,80,88,0.25)}
+
+/* DECK VIEWER */
+.deck-wrap{background:var(--t10);border:1px solid rgba(34,160,180,0.15);border-radius:10px;padding:14px;margin-bottom:12px}
+.deck-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+.st{border-radius:6px;overflow:hidden;border:1.5px solid rgba(34,160,180,0.2);cursor:pointer;transition:all 0.15s}
+.st:hover{border-color:var(--t5);box-shadow:0 2px 8px rgba(14,80,88,0.15);transform:translateY(-1px)}
+.st.sel{border-color:var(--t5);box-shadow:0 0 0 2px rgba(34,160,180,0.3)}
+.sf{height:52px;display:flex;align-items:center;justify-content:center;padding:4px;position:relative}
+.sf-teal{background:linear-gradient(135deg,var(--t2),var(--t4))}
+.sf-light{background:linear-gradient(160deg,#fff 55%,var(--t10))}
+.sf-dark{background:linear-gradient(135deg,var(--slate1),var(--t3))}
+.sf-t{font-size:6px;font-weight:700;color:rgba(255,255,255,0.9);text-align:center;line-height:1.3;padding:2px}
+.sf-td{font-size:6px;font-weight:700;color:var(--t2);text-align:center;line-height:1.3;padding:2px}
+.sn{position:absolute;bottom:2px;right:3px;font-size:7px;color:rgba(255,255,255,0.45);font-weight:600}
+.snd{position:absolute;bottom:2px;right:3px;font-size:7px;color:rgba(14,80,88,0.35);font-weight:600}
+.sl{font-size:8.5px;font-weight:600;color:var(--t3);padding:4px 5px;background:#fff;text-align:center;line-height:1.2}
+.slide-detail{background:#fff;border-radius:8px;padding:14px 16px;border:1px solid rgba(34,160,180,0.15)}
+.sd-num{font-size:9px;font-weight:700;color:var(--t6);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:3px}
+.sd-title{font-size:13px;font-weight:700;color:var(--t2);margin-bottom:8px}
+.sd-list{list-style:none;padding:0}
+.sd-list li{font-size:11.5px;color:var(--text-secondary);padding:3px 0 3px 14px;position:relative;line-height:1.5}
+.sd-list li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--t7)}
+
+/* PROJECT WORKFLOW STYLES */
+.wf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.wf-field label{display:block;font-size:9.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.wf-field input,.wf-field select,.wf-field textarea{width:100%;border:1px solid var(--info-border);border-radius:7px;padding:7px 10px;font-size:12px;font-family:'Libre Franklin',system-ui,sans-serif;color:var(--t2);background:var(--info-bg)}
+
+/* CONFIRM */
+.confirm{background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 50%,var(--t3) 100%);border-radius:12px;padding:30px 20px;text-align:center;margin-bottom:12px;border:1px solid rgba(34,160,180,0.2);position:relative;overflow:hidden}
+.confirm::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 0%,rgba(34,160,180,0.22) 0%,transparent 60%);pointer-events:none}
+.confirm-check{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--t3),var(--t5));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;border:2px solid rgba(77,190,207,0.3);box-shadow:0 0 24px rgba(26,128,144,0.4)}
+.confirm-title{font-size:17px;font-weight:800;color:#fff;margin-bottom:5px}
+.confirm-sub{font-size:12px;color:var(--t9)}
+
+/* TIMELINE */
+.timeline{display:flex;align-items:flex-start;margin:16px 0;position:relative}
+.timeline::before{content:'';position:absolute;top:16px;left:20px;right:20px;height:1.5px;background:linear-gradient(90deg,var(--t5),var(--t7),var(--t9),#ccd8db,#ccd8db,#ccd8db,#ccd8db);z-index:0}
+.tl{flex:1;text-align:center;position:relative;z-index:1}
+.tl-dot{width:32px;height:32px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;border:2px solid transparent}
+.tl-dot.done{background:linear-gradient(135deg,var(--t3),var(--t5));color:#fff;border-color:var(--t6)}
+.tl-dot.active{background:var(--t5);color:#fff;border-color:var(--t7);box-shadow:0 0 10px rgba(26,128,144,0.4)}
+.tl-dot.future{background:#e8f0f2;color:#aab;border-color:#ccd8db}
+.tl-lbl{font-size:7.5px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.3px}
+
+.out-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.out-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.out-icon{font-size:18px;flex-shrink:0}
+.out-label{font-size:11px;font-weight:700;color:var(--text-primary)}
+.out-sub{font-size:10px;color:var(--text-muted)}
+.repo-save{background:var(--green-bg);border:1px solid var(--green-border);border-radius:8px;padding:11px 14px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--green-text)}
+.divider{height:0.5px;background:var(--border);margin:14px 0}
+.sh-row{display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:center;margin-bottom:6px;font-size:12px}
+.sh-role{font-size:9.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--t8);border-radius:4px}
+
+@media(max-width:600px){
+  .fg.two,.fg.three,.route-grid,.asset-grid,.out-grid,.wf-grid{grid-template-columns:1fr}
+  .deck-thumbs{grid-template-columns:repeat(3,1fr)}
+  .topbar{padding:0 14px}
+  .main{padding:18px 12px 60px}
+  .tb-product{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-left">
+    <div class="logo">
+      <div class="logo-mark"><div class="logo-icon"></div></div>
+      <div>
+        <div class="logo-name">ORBIT</div>
+        <div class="logo-sub">Marketing Intelligence Hub</div>
+      </div>
+    </div>
+  </div>
+  <div class="tb-right">
+    <span class="ai-pill">AI-Powered</span>
+    <div class="avatar">KG</div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress" id="prog">
+  <div class="ps active" onclick="go(0)"><span class="ps-dot">1</span>Brief</div>
+  <div class="ps" onclick="go(1)"><span class="ps-dot">2</span>Strategy</div>
+  <div class="ps" onclick="go(2)"><span class="ps-dot">3</span>Routing</div>
+  <div class="ps" onclick="go(3)"><span class="ps-dot">4</span>Content</div>
+  <div class="ps" onclick="go(4)"><span class="ps-dot">5</span>Assets</div>
+  <div class="ps" onclick="go(5)"><span class="ps-dot">6</span>Workflow</div>
+  <div class="ps" onclick="go(6)"><span class="ps-dot">7</span>Confirmed</div>
+</div>
+
+<div class="main">
+
+<!-- ══ STEP 1: BRIEF ══ -->
+<div class="step on" id="s0">
+  <div class="ph">
+    <div class="ph-eye">New Request</div>
+    <div class="ph-title">Marketing Brief</div>
+    <div class="ph-sub">Describe your initiative — the system will align it to strategy, draft content, surface supporting assets, and route work automatically.</div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Initiative Overview</div>
+    <div class="fg two">
+      <div class="fl"><label>Initiative Name</label><input class="pre" value="Care Navigator Enhancement" readonly></div>
+      <div class="fl"><label>Product / Division</label><input class="pre" value="Patient Access Solutions" readonly></div>
+    </div>
+    <div class="fg one"><div class="fl"><label>Objective — What problem are we solving?</label>
+      <textarea class="pre" readonly>Enhance the Care Navigator optimization logic to help customers identify improved care pathway recommendations. New "Preferred Pathways" logic surfaces provider options that align with network and contract obligations.</textarea>
+    </div></div>
+    <div class="fg one"><div class="fl"><label>Definition of Success</label>
+      <textarea class="pre" readonly>Customer awareness of the logic change before the April 16 release. No confusion or support escalations post-launch.</textarea>
+    </div></div>
+    <div class="fg three">
+      <div class="fl"><label>Target Audience</label><input class="pre" value="Care Navigator Users" readonly></div>
+      <div class="fl"><label>Target Launch</label><input class="pre" value="April 17, 2026" readonly></div>
+      <div class="fl"><label>Budget</label><input class="pre" value="N/A" readonly></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Key Messages</div>
+    <div class="fg one"><div class="fl"><label>Message 1</label>
+      <textarea class="pre" readonly>We've enhanced the Care Navigator logic to deliver smarter, more cost-effective pathway recommendations. The updated optimization now incorporates network contract commitments.</textarea>
+    </div></div>
+    <div class="fg one"><div class="fl"><label>Message 2</label>
+      <textarea class="pre" readonly>"Preferred Pathways" will present options that help meet network contract obligations. Full opportunity view replaces previous summary-only display.</textarea>
+    </div></div>
+    <div class="fg one"><div class="fl"><label>Message 3</label>
+      <textarea class="pre" readonly>This enhancement ensures greater value, stronger contract alignment, and more confident care decisions — while maintaining the goal of maximizing patient outcomes.</textarea>
+    </div></div>
+    <div class="fg one"><div class="fl"><label>Legal / Compliance Constraints</label>
+      <textarea class="pre" readonly>Per Legal: must use "pathways" — never "referrals" — in all customer-facing copy. Compliance review required before distribution.</textarea>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Channels to Activate</div>
+    <div class="cg">
+      <div class="chip on" id="c-email"><span class="ci">✉</span>Email</div>
+      <div class="chip" id="c-video"><span class="ci">▶</span>Video</div>
+      <div class="chip" id="c-social"><span class="ci">◎</span>Social</div>
+      <div class="chip on" id="c-web"><span class="ci">⊞</span>Web</div>
+      <div class="chip" id="c-paid"><span class="ci">$</span>Paid</div>
+      <div class="chip on" id="c-coll"><span class="ci">◻</span>Collateral</div>
+      <div class="chip" id="c-print"><span class="ci">⬜</span>Print</div>
+      <div class="chip" id="c-event"><span class="ci">◆</span>Event</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Stakeholders</div>
+    <div class="sh-row"><span class="sh-role">Owner</span><div><span class="pill pb">Marketing Lead</span></div></div>
+    <div class="sh-row"><span class="sh-role">Consult</span><div><span class="pill pn">Product Team</span><span class="pill pn">Legal &amp; Compliance</span><span class="pill pn">Clinical Affairs</span></div></div>
+    <div class="sh-row"><span class="sh-role">Inform</span><div><span class="pill pb">Design Team</span><span class="pill pb">Customer Success</span></div></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-submit" onclick="go(1);runStrategy()">Submit Brief for AI Review &rarr;</button>
+  </div>
+</div>
+
+<!-- ══ STEP 2: STRATEGY ══ -->
+<div class="step" id="s1">
+  <div class="ph"><div class="ph-eye">Step 2 of 7</div><div class="ph-title">Strategic Alignment Review</div><div class="ph-sub">Checking your brief against this year's annual strategy priorities.</div></div>
+  <div id="ai1" class="ai-block"><div class="spinner"></div><div class="ai-eye">AI Analysis Running</div><div class="ai-msg">Comparing Care Navigator Enhancement against FY26 strategy pillars&hellip;</div></div>
+  <div id="sr" style="display:none">
+    <div class="card"><div class="ct">FY26 Strategy Alignment</div><div id="sbars"></div></div>
+    <div class="card">
+      <div class="ct">AI Assessment</div>
+      <div class="flag fg-green"><span class="fi">&#10003;</span><div><strong>Strong network alignment.</strong> This initiative directly supports FY26 priority of deepening network contract utilization. High strategic fit.</div></div>
+      <div class="flag fg-green"><span class="fi">&#10003;</span><div><strong>Timing is favorable.</strong> April 17 communication maps cleanly to the product release window. No conflicts with known blackout periods.</div></div>
+      <div class="flag fg-amber"><span class="fi">!</span><div><strong>Audience segmentation opportunity.</strong> "Care Navigator Users" is broad — consider segmenting administrators vs. end users for higher message relevance. Optional but recommended.</div></div>
+      <div class="flag fg-info"><span class="fi">i</span><div><strong>Legal constraint captured.</strong> "Pathways" vs "referrals" language will propagate automatically into all generated copy.</div></div>
+    </div>
+    <div class="card"><div class="ct">Verdict</div>
+      <div class="verdict">
+        <div class="verdict-score"><span class="verdict-num">88</span></div>
+        <div><div class="verdict-title">Aligned &mdash; Cleared for Production</div><div class="verdict-sub">Brief aligns with FY26 priorities. One optional audience enhancement flagged. Cleared for asset generation and channel routing.</div></div>
+      </div>
+    </div>
+    <div class="actions"><button class="btn btn-ghost" onclick="go(0)">&larr; Edit Brief</button><button class="btn btn-submit" onclick="go(2)">Accept &amp; Route &rarr;</button></div>
+  </div>
+</div>
+
+<!-- ══ STEP 3: ROUTING ══ -->
+<div class="step" id="s2">
+  <div class="ph"><div class="ph-eye">Step 3 of 7</div><div class="ph-title">Intelligent Work Routing</div><div class="ph-sub">Based on your brief, the system determines what gets built, who owns it, and what needs design team support.</div></div>
+  <div class="route-grid">
+    <div class="rc active"><div class="rc-icon">✉</div><div class="rc-title">Release Email</div><div class="rc-sub">Announcement to Care Navigator users</div><span class="badge badge-go">AI Drafts Now</span></div>
+    <div class="rc active"><div class="rc-icon">⊞</div><div class="rc-title">Help Article</div><div class="rc-sub">Knowledge base logic update</div><span class="badge badge-go">AI Drafts Now</span></div>
+    <div class="rc active"><div class="rc-icon">◻</div><div class="rc-title">Collateral Review</div><div class="rc-sub">2-page digital asset evaluation</div><span class="badge badge-wf">&rarr; Design Queue</span></div>
+  </div>
+  <div class="route-grid">
+    <div class="rc active-2"><div class="rc-icon">&#128196;</div><div class="rc-title">Product One-Pager</div><div class="rc-sub">Care Navigator overview — repository match</div><span class="badge badge-repo">&#10003; Found in Repo</span></div>
+    <div class="rc active-2"><div class="rc-icon">&#128250;</div><div class="rc-title">Product Deck</div><div class="rc-sub">5-slide branded deck from brief</div><span class="badge badge-repo">&#9733; AI Generates</span></div>
+    <div class="rc"><div class="rc-icon">&#128257;</div><div class="rc-title">Training Module</div><div class="rc-sub">No template match found</div><span class="badge" style="background:#eee;color:#999">Not Available</span></div>
+  </div>
+  <div class="card">
+    <div class="ct">Routing Logic</div>
+    <div class="flag fg-green"><span class="fi">&#10003;</span><div><strong>Email + Web:</strong> Content-only assets. AI generates first drafts using key messages and legal constraints. Marketing Lead receives for approval.</div></div>
+    <div class="flag fg-amber"><span class="fi">!</span><div><strong>Collateral:</strong> Requires designer evaluation of existing 2-page asset. Design queue ticket auto-populated and assigned.</div></div>
+    <div class="flag fg-info"><span class="fi">&#126;</span><div><strong>Repository scan complete.</strong> Matched 1 existing product one-pager for Care Navigator. Also generating a 5-slide deck using your brand PPT template and brief content.</div></div>
+  </div>
+  <div class="actions"><button class="btn btn-ghost" onclick="go(1)">&larr; Back</button><button class="btn btn-submit" onclick="go(3);runDraft()">Generate Content Drafts &rarr;</button></div>
+</div>
+
+<!-- ══ STEP 4: CONTENT ══ -->
+<div class="step" id="s3">
+  <div class="ph"><div class="ph-eye">Step 4 of 7</div><div class="ph-title">AI-Generated Content Drafts</div><div class="ph-sub">Built from your key messages with brand voice and legal constraints applied automatically.</div></div>
+  <div id="ai2" class="ai-block"><div class="spinner"></div><div class="ai-eye">Generating Content</div><div class="ai-msg">Applying key messages, brand voice, and legal language constraints&hellip;</div></div>
+  <div id="dr" style="display:none">
+    <div class="card">
+      <div class="ct">Email Draft &mdash; Release Announcement</div>
+      <div class="copy-lbl">Subject Line</div>
+      <div class="copy-block">Important Update: Enhanced Care Navigator Preferred Pathways Now Available</div>
+      <div class="copy-lbl">Body</div>
+      <div class="copy-block">Dear [First Name],<br><br>We're reaching out to share an important enhancement to Care Navigator that will help your organization identify smarter care pathway options.<br><br>Beginning April 16, the optimization logic has been updated to incorporate your network contract commitments. Here's what's changing:<br><br><strong>New "Preferred Pathways"</strong> will surface provider options that align with your network agreements &mdash; giving you a fuller picture of available pathways.<br><br><strong>All pathway options are now visible</strong> &mdash; the previous summary view has been replaced with a complete list.<br><br>This enhancement ensures you receive greater value, stronger contract alignment, and more confident care decisions.<br><br>&mdash; The Care Navigator Team</div>
+      <div style="display:flex;gap:7px;margin-top:4px"><button class="btn btn-ghost" style="font-size:11px;padding:6px 13px">Edit Draft</button><button class="btn btn-approve" style="font-size:11px;padding:6px 13px">Approve &#10003;</button></div>
+    </div>
+    <div class="card">
+      <div class="ct">Help Article Draft &mdash; Knowledge Base</div>
+      <div class="copy-lbl">Article Title</div>
+      <div class="copy-block">Understanding Updated Pathway Optimization in Care Navigator</div>
+      <div class="copy-lbl">Introduction</div>
+      <div class="copy-block">As of April 16, 2026, Care Navigator has updated how it surfaces pathway options. The system now considers your network contract commitments alongside cost, giving you a fuller picture of your available options. This article explains what changed, why it matters, and how to interpret the new pathway types in your dashboard.</div>
+      <div style="display:flex;gap:7px;margin-top:4px"><button class="btn btn-ghost" style="font-size:11px;padding:6px 13px">Edit Draft</button><button class="btn btn-approve" style="font-size:11px;padding:6px 13px">Approve &#10003;</button></div>
+    </div>
+    <div class="actions"><button class="btn btn-ghost" onclick="go(2)">&larr; Back</button><button class="btn btn-submit" onclick="go(4);runAssets()">Approve All &amp; Review Supporting Assets &rarr;</button></div>
+  </div>
+</div>
+
+<!-- ══ STEP 5: ASSETS ══ -->
+<div class="step" id="s4">
+  <div class="ph"><div class="ph-eye">Step 5 of 7</div><div class="ph-title">Supporting Assets</div><div class="ph-sub">The system surfaced an existing one-pager from the repository and generated a product deck from your brief using your brand template.</div></div>
+  <div id="ai3" class="ai-block-2"><div class="spinner-2"></div><div class="ai-eye-2">Scanning Repository + Building Deck</div><div class="ai-msg-2">Matching Care Navigator assets&hellip; Assembling branded presentation&hellip;</div></div>
+  <div id="ar" style="display:none">
+
+    <div class="asset-grid">
+      <div class="asset-card">
+        <div class="asset-preview ap-1">
+          <div class="api"><span class="a-icon">&#128196;</span><div class="a-title">Care Navigator<br>Product One-Pager</div><div class="a-sub">2 pages &bull; Brand Standard</div></div>
+        </div>
+        <div class="asset-body">
+          <div class="asset-name">Care Navigator One-Pager</div>
+          <div class="asset-meta">Patient access analytics overview for joint network and health system customers. Available at no additional cost.</div>
+          <div class="asset-tags"><span class="at at-repo">&#10003; Repository</span><span class="at at-brand">Patient Access</span></div>
+          <div class="asset-actions">
+            <button class="btn btn-asset btn btn-ghost" onclick="toggleOneP()">Preview</button>
+            <button class="btn btn-asset-fill btn btn-submit">&#11015; PDF</button>
+          </div>
+        </div>
+      </div>
+      <div class="asset-card">
+        <div class="asset-preview ap-2">
+          <div class="api"><span class="a-icon">&#128250;</span><div class="a-title">Care Navigator Enhancement</div><div class="a-sub">5 slides &bull; Brand Template &bull; AI Generated</div></div>
+        </div>
+        <div class="asset-body">
+          <div class="asset-name">Care Navigator Enhancement Deck</div>
+          <div class="asset-meta">Auto-generated from brief content using your brand PPT template. Ready to customize and present.</div>
+          <div class="asset-tags"><span class="at at-ai">&#9733; AI Generated</span><span class="at at-brand">Brand Template</span></div>
+          <div class="asset-actions">
+            <button class="btn btn-asset btn btn-ghost" onclick="toggleDeck()">Preview Slides</button>
+            <button class="btn btn-asset-fill btn btn-submit">&#11015; PPTX</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- One-pager preview -->
+    <div id="onePPreview" style="display:none">
+      <div class="card-accent">
+        <div class="ct-accent">One-Pager Content Preview &mdash; Care Navigator</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--t5);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Interactive Analytics &amp; Intelligence</div>
+            <p style="font-size:12px;color:var(--text-secondary);line-height:1.65;margin-bottom:12px">Care Navigator provides network customers with actionable insights to improve program performance. By integrating data from multiple sources, this solution delivers clear, system-wide visibility and helps health systems identify opportunities to optimize care pathways and increase network utilization.</p>
+            <div style="font-size:11px;font-weight:700;color:var(--t5);margin-bottom:6px">Core Capabilities</div>
+            <ul style="font-size:11.5px;color:var(--text-secondary);padding-left:14px;line-height:1.7">
+              <li>Performance dashboards with real-time visualization</li>
+              <li>Pathway optimization based on contract and utilization data</li>
+              <li>Mixed-use and high-cost care optimization</li>
+              <li>Specialty and retail performance tracking</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--t5);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Key Differentiators</div>
+            <ul style="font-size:11.5px;color:var(--text-secondary);padding-left:14px;line-height:1.7;margin-bottom:12px">
+              <li>Comprehensive dataset integrating multiple data sources</li>
+              <li>System-level visibility across all locations</li>
+              <li>Real-time, interactive, and customizable dashboards</li>
+              <li>Advanced optimization including contract-aligned recommendations</li>
+            </ul>
+            <div style="font-size:11px;font-weight:700;color:var(--t5);margin-bottom:6px">Availability</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.65">Available to network customers as a <strong>value-added service at no additional cost.</strong> Uses existing data feeds — no additional technical setup required.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deck preview -->
+    <div id="deckPreview" style="display:none">
+      <div class="card-accent">
+        <div class="ct-accent">Generated Deck Preview &mdash; 5 Slides &bull; Brand Template</div>
+        <div class="deck-wrap">
+          <div class="deck-thumbs">
+            <div class="st sel" onclick="showSlide(0)"><div class="sf sf-teal"><div class="sf-t">Care Navigator Enhancement<br>April 2026</div><span class="sn">1</span></div><div class="sl">Cover</div></div>
+            <div class="st" onclick="showSlide(1)"><div class="sf sf-light"><div class="sf-td">What's Changing</div><span class="snd">2</span></div><div class="sl">Overview</div></div>
+            <div class="st" onclick="showSlide(2)"><div class="sf sf-light"><div class="sf-td">Preferred Pathways</div><span class="snd">3</span></div><div class="sl">Feature</div></div>
+            <div class="st" onclick="showSlide(3)"><div class="sf sf-dark"><div class="sf-t">Customer Impact</div><span class="sn">4</span></div><div class="sl">Impact</div></div>
+            <div class="st" onclick="showSlide(4)"><div class="sf sf-teal"><div class="sf-t">Next Steps</div><span class="sn">5</span></div><div class="sl">Next Steps</div></div>
+          </div>
+          <div class="slide-detail" id="slideDetail">
+            <div class="sd-num">Slide 1 of 5 &mdash; Cover</div>
+            <div class="sd-title">Care Navigator Enhancement &mdash; April 2026</div>
+            <ul class="sd-list"><li>Pathway Optimization Logic Update</li><li>Patient Access Solutions</li><li>Presented by: [Name], [Title]</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flag fg-info" style="margin-top:4px"><span class="fi">i</span><div><strong>Both assets will be stored to the Marketing Repository</strong> and linked to this brief. The generated deck will also be attached to the design queue ticket in the next step.</div></div>
+    <div class="actions"><button class="btn btn-ghost" onclick="go(3)">&larr; Back</button><button class="btn btn-submit" onclick="go(5)">Continue to Workflow Request &rarr;</button></div>
+  </div>
+</div>
+
+<!-- ══ STEP 6: WORKFLOW / PROJECT REQUEST ══ -->
+<div class="step" id="s5">
+  <div class="ph"><div class="ph-eye">Step 6 of 7</div><div class="ph-title">Project Workflow Request</div><div class="ph-sub">Auto-populated from your brief with assets attached. Design team is notified on submit.</div></div>
+  <div class="card">
+    <div class="ct">Project Details &mdash; Auto-Populated</div>
+    <div class="wf-grid">
+      <div class="wf-field"><label>Project Name</label><input value="Care Navigator Enhancement — Collateral Review" readonly></div>
+      <div class="wf-field"><label>Project Type</label><input value="Design Review / Collateral Update" readonly></div>
+      <div class="wf-field"><label>Assigned To</label><input value="Design Team Lead" readonly></div>
+      <div class="wf-field"><label>Requested By</label><input value="Marketing Lead (via Intelligence Hub)" readonly></div>
+      <div class="wf-field"><label>Priority</label>
+        <select style="-webkit-appearance:none;appearance:none"><option selected>High — Release-Gated</option><option>Medium</option><option>Low</option></select>
+      </div>
+      <div class="wf-field"><label>Due Date</label><input value="April 18, 2026" readonly></div>
+    </div>
+    <div class="divider"></div>
+    <div class="wf-field"><label>Brief Summary (Auto-Attached)</label>
+      <textarea style="min-height:72px;width:100%;border:1px solid var(--info-border);border-radius:7px;padding:9px 11px;font-size:12px;font-family:'Libre Franklin',system-ui,sans-serif;color:var(--t2);background:var(--info-bg)" readonly>Evaluate existing Care Navigator 2-page digital collateral for accuracy following the April 16 Pathway Optimization enhancement. Verify "pathways" language (not "referrals") is used throughout. Update verbiage if needed. Coordinate with Marketing Lead before April 18.</textarea>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">Attached Assets</div>
+    <div class="flag fg-info"><span class="fi">&#128196;</span><div><strong>Care Navigator One-Pager (PDF)</strong> &mdash; surfaced from repository. Attached for designer reference and accuracy check.</div></div>
+    <div class="flag fg-info"><span class="fi">&#128250;</span><div><strong>Care Navigator Enhancement Deck (PPTX)</strong> &mdash; AI-generated 5-slide overview. Attached as starting point for any presentation needs.</div></div>
+  </div>
+  <div class="card">
+    <div class="ct">Notifications &amp; Storage</div>
+    <div class="sh-row"><span class="sh-role">Assigned</span><div><span class="pill pb">Design Team Lead &mdash; email + project notification</span></div></div>
+    <div class="sh-row"><span class="sh-role">CC&rsquo;d</span><div><span class="pill pn">Marketing Lead</span><span class="pill pn">Customer Success</span></div></div>
+    <div class="sh-row"><span class="sh-role">Repository</span><div><span class="pill pb">SharePoint / Marketing Hub &#10003;</span></div></div>
+  </div>
+  <div class="actions"><button class="btn btn-ghost" onclick="go(4)">&larr; Back</button><button class="btn btn-submit" onclick="go(6)">Submit Project Request &rarr;</button></div>
+</div>
+
+<!-- ══ STEP 7: CONFIRMED ══ -->
+<div class="step" id="s6">
+  <div class="ph"><div class="ph-eye">Complete</div><div class="ph-title">Work Is In Motion</div></div>
+  <div class="confirm">
+    <div class="confirm-check">&#10003;</div>
+    <div class="confirm-title">Brief Activated &mdash; 5 Assets Produced</div>
+    <div class="confirm-sub">All outputs routed and stored. Brief and assets saved to the Marketing Repository for future retrieval.</div>
+  </div>
+  <div class="timeline">
+    <div class="tl"><div class="tl-dot done">&#10003;</div><div class="tl-lbl">Brief</div></div>
+    <div class="tl"><div class="tl-dot done">&#10003;</div><div class="tl-lbl">Aligned</div></div>
+    <div class="tl"><div class="tl-dot done">&#10003;</div><div class="tl-lbl">Routed</div></div>
+    <div class="tl"><div class="tl-dot done">&#10003;</div><div class="tl-lbl">Content</div></div>
+    <div class="tl"><div class="tl-dot done">&#10003;</div><div class="tl-lbl">Assets</div></div>
+    <div class="tl"><div class="tl-dot active">&rarr;</div><div class="tl-lbl">Production</div></div>
+    <div class="tl"><div class="tl-dot future">&#9675;</div><div class="tl-lbl">Live</div></div>
+  </div>
+  <div class="card">
+    <div class="ct">Outputs Summary &mdash; This Brief</div>
+    <div class="out-grid">
+      <div class="out-item"><span class="out-icon">✉</span><div><div class="out-label">Release Email</div><div class="out-sub">With Marketing Lead for approval &bull; April 17</div></div></div>
+      <div class="out-item"><span class="out-icon">⊞</span><div><div class="out-label">Help Article</div><div class="out-sub">Queued for Knowledge Base &bull; April 18</div></div></div>
+      <div class="out-item"><span class="out-icon">&#128196;</span><div><div class="out-label">Product One-Pager (PDF)</div><div class="out-sub">Surfaced from repo &bull; Attached to project ticket</div></div></div>
+      <div class="out-item"><span class="out-icon">&#128250;</span><div><div class="out-label">Enhancement Deck (PPTX)</div><div class="out-sub">5 slides generated &bull; Attached to project ticket</div></div></div>
+    </div>
+    <div class="flag fg-amber" style="margin-top:4px"><span class="fi">&#10003;</span><div><strong>Project Request #PR-2026-0418</strong> created and assigned to Design Team Lead. Both assets attached. Due April 18.</div></div>
+    <div class="divider"></div>
+    <div class="repo-save"><span style="font-size:16px">&#9675;</span><div><strong>Brief and all 5 assets saved to Marketing Repository.</strong> Future requests referencing Care Navigator will surface these automatically.</div></div>
+  </div>
+  <div class="actions">
+    <button class="btn btn-ghost" onclick="resetDemo()">Start New Brief</button>
+    <button class="btn btn-submit" onclick="alert('In the live system, this would open the repository dashboard showing all briefs, assets, and their relationship map.')">View Repository &rarr;</button>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+var slideData=[
+  {num:'Slide 1 of 5 \u2014 Cover',title:'Care Navigator Enhancement \u2014 April 2026',bullets:['Pathway Optimization Logic Update','Patient Access Solutions','Presented by: [Name], [Title]']},
+  {num:'Slide 2 of 5 \u2014 Overview',title:'What\u2019s Changing in Care Navigator',bullets:['Updated Pathway Optimization logic now incorporates network contract commitments','New \u201cPreferred Pathways\u201d surface providers aligned to network agreements','All pathway options now visible \u2014 replaces previous summary view','Updated indicator icon appears in the platform next to surfaced pathways']},
+  {num:'Slide 3 of 5 \u2014 Feature Detail',title:'Understanding Preferred Pathways',bullets:['\u201cPreferred Pathways\u201d may suggest a provider aligned to network contracts','Provider meets network preferred criteria and helps meet contract obligations','System prioritizes best-fit option that also meets contract commitments','Per Legal: always use \u201cpathways\u201d \u2014 not \u201creferrals\u201d \u2014 in all copy']},
+  {num:'Slide 4 of 5 \u2014 Customer Impact',title:'What This Means for Your Organization',bullets:['Greater value through smarter, contract-aware care pathway decisions','Stronger alignment between utilization and network contract obligations','More confident decisions with full pathway visibility','Consistent with the goal of maximizing patient outcomes and network efficiency']},
+  {num:'Slide 5 of 5 \u2014 Next Steps',title:'What Happens Next',bullets:['Logic goes live April 16, 2026 \u2014 no action required from your team','Customer communication sent April 17 explaining all changes','Help article updated in knowledge base April 18','Questions? Contact your account representative']}
+];
+
+var deckOpen=false,onePOpen=false;
+
+function go(n){
+  document.querySelectorAll('.step').forEach(function(el,i){el.classList.toggle('on',i===n)});
+  document.querySelectorAll('.ps').forEach(function(el,i){el.classList.remove('active','done');if(i===n)el.classList.add('active');if(i<n)el.classList.add('done')});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function runStrategy(){
+  var a=document.getElementById('ai1'),r=document.getElementById('sr');
+  a.style.display='block';r.style.display='none';
+  setTimeout(function(){a.style.display='none';r.style.display='block';renderBars()},2200);
+}
+
+function renderBars(){
+  var data=[{l:'Network Contract Alignment',v:95},{l:'Customer Retention',v:82},{l:'Digital Engagement',v:74},{l:'Revenue Growth',v:68},{l:'Brand Consistency',v:90}];
+  var html='';
+  data.forEach(function(d){html+='<div class="score-row"><div class="score-lbl">'+d.l+'</div><div class="score-track"><div class="score-fill" style="width:0" data-v="'+d.v+'"></div></div><div class="score-pct">'+d.v+'%</div></div>'});
+  document.getElementById('sbars').innerHTML=html;
+  setTimeout(function(){document.querySelectorAll('.score-fill').forEach(function(el){el.style.width=el.getAttribute('data-v')+'%'})},60);
+}
+
+function runDraft(){
+  var a=document.getElementById('ai2'),r=document.getElementById('dr');
+  a.style.display='block';r.style.display='none';
+  setTimeout(function(){a.style.display='none';r.style.display='block'},2400);
+}
+
+function runAssets(){
+  var a=document.getElementById('ai3'),r=document.getElementById('ar');
+  a.style.display='block';r.style.display='none';
+  deckOpen=false;onePOpen=false;
+  document.getElementById('deckPreview').style.display='none';
+  document.getElementById('onePPreview').style.display='none';
+  setTimeout(function(){a.style.display='none';r.style.display='block'},2600);
+}
+
+function toggleOneP(){
+  onePOpen=!onePOpen;
+  document.getElementById('onePPreview').style.display=onePOpen?'block':'none';
+  if(onePOpen)document.getElementById('onePPreview').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function toggleDeck(){
+  deckOpen=!deckOpen;
+  document.getElementById('deckPreview').style.display=deckOpen?'block':'none';
+  if(deckOpen)document.getElementById('deckPreview').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function showSlide(i){
+  document.querySelectorAll('.st').forEach(function(el,idx){el.classList.toggle('sel',idx===i)});
+  var d=slideData[i];
+  var html='<div class="sd-num">'+d.num+'</div><div class="sd-title">'+d.title+'</div><ul class="sd-list">';
+  d.bullets.forEach(function(b){html+='<li>'+b+'</li>'});
+  html+='</ul>';
+  document.getElementById('slideDetail').innerHTML=html;
+}
+
+function resetDemo(){
+  ['ai1','ai2','ai3'].forEach(function(id){document.getElementById(id).style.display='block'});
+  ['sr','dr','ar'].forEach(function(id){document.getElementById(id).style.display='none'});
+  document.getElementById('deckPreview').style.display='none';
+  document.getElementById('onePPreview').style.display='none';
+  deckOpen=false;onePOpen=false;
+  go(0);
+}
+
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){this.classList.toggle('on')})});
+</script>
+</body>
+</html>
